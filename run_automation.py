@@ -258,6 +258,20 @@ def main():
         print("Reports:", report_dir)
         print("Original banking.db was not targeted")
 
+    # Generate Allure even when regression tests fail.
+    try:
+        from reporting.build_report import build_report
+
+        build_report(report_dir, args.mode)
+
+    except Exception as error:
+        print(f"ERROR: Allure generation failed: {error}")
+
+        if status == 0:
+            status = 1
+
+    print("Final exit code:", status)
+
     if args.open_report:
         html_report = report_dir / "regression.html"
 
