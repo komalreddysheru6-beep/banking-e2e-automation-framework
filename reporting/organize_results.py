@@ -1,10 +1,13 @@
+import os
 import json
 import re
 from pathlib import Path
 from collections import Counter
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "allure-results"
+RESULTS = Path(
+    os.getenv("ALLURE_RESULTS_DIR", str(ROOT / "allure-results"))
+).resolve()
 
 MAPPING = {
     "test_auth_api": (

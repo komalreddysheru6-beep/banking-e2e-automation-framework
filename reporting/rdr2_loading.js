@@ -7,7 +7,7 @@
         <div class="rdr2-loading-content">
             <div class="rdr2-loading-title">RDR2 BANK</div>
             <div class="rdr2-loading-subtitle">
-                AUTOMATION COMMAND CENTER
+                MADE BY KOMAL REDDY SHERU
             </div>
             <div class="rdr2-loading-line"></div>
             <div class="rdr2-loading-message">
