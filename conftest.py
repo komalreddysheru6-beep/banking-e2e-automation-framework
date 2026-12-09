@@ -235,3 +235,14 @@ def pytest_runtest_makereport(item, call):
             json.dumps(analysis, indent=2),
             encoding="utf-8"
         )
+
+
+# Project-level base URL fixture for PyTest compatibility.
+@pytest.fixture(scope="session")
+def base_url(pytestconfig):
+    """Resolve the application URL for Playwright browser contexts."""
+    return (
+        pytestconfig.getoption("--base-url", default=None)
+        or pytestconfig.getini("base_url")
+        or BASE_URL
+    )
