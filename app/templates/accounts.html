@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Accounts | RDR2 Bank{% endblock %}
+
+{% block navigation %}
+{% include "protected_nav.html" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container dashboard-container">
+
+    <div id="session-message" role="status" hidden></div>
+
+    <div id="protected-content" hidden>
+
+        <h1 class="text-gold" data-testid="accounts-heading">
+            My Bank Accounts
+        </h1>
+
+        <p class="text-secondary-custom">
+            Manage your savings and current accounts.
+        </p>
+
+        <div id="account-message"
+             role="status" aria-live="polite" hidden></div>
+
+        <section class="bank-card banking-panel">
+
+            <h2 class="text-gold">Create an account</h2>
+
+            <form id="create-account-form">
+
+                <div class="form-group">
+
+                    <label for="account-type" class="form-label">
+                        Account type
+                    </label>
+
+                    <select id="account-type"
+                            class="form-select"
+                            data-testid="account-type"
+                            required>
+
+                        <option value="SAVINGS">Savings</option>
+                        <option value="CURRENT">Current</option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit"
+                        class="btn-gold"
+                        data-testid="create-account-submit"
+                        id="create-account-submit"
+                        disabled>
+                    Create Account
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <h2 class="text-gold">Your accounts</h2>
+
+            <div id="account-list"
+                 data-testid="account-list">
+                Loading accounts...
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='/js/banking.js') }}"></script>
+<script src="{{ url_for('static', path='/js/session.js') }}"></script>
+{% endblock %}

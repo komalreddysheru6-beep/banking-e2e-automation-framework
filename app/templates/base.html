@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}RDR2 Bank{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='/css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <header class="bank-navbar">
+        <nav class="container nav-layout"
+             aria-label="Main navigation">
+
+            
+<a href="/"
+   class="bank-brand"
+   data-testid="bank-brand">
+
+    <img src="{{ url_for('static', path='/images/rdr2-logo.svg') }}"
+         alt="RDR2 Bank logo"
+         class="bank-logo"
+         data-testid="bank-logo">
+
+    <span class="bank-brand-text">BANK</span>
+
+</a>
+
+
+            <div class="nav-links">
+
+                <a href="/"
+                   class="nav-link"
+                   data-testid="nav-home">
+                    Home
+                </a>
+
+                {% block navigation %}
+
+                <a href="/login"
+                   class="nav-link"
+                   data-testid="nav-login">
+                    Login
+                </a>
+
+                <a href="/register"
+                   class="btn-gold"
+                   data-testid="nav-register">
+                    Register
+                </a>
+
+                {% endblock %}
+
+            </div>
+
+        </nav>
+    </header>
+
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bank-footer">
+
+        <div class="container">
+
+            <p>
+                RDR2 Bank &copy; 2026
+            </p>
+
+            <p data-testid="simulation-disclaimer">
+                Personal portfolio project.
+                Simulated banking only.
+                No real financial transactions.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="{{ url_for('static', path='/js/api.js') }}">
+    </script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

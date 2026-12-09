@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | RDR2 Bank
+{% endblock %}
+
+{% block navigation %}
+
+<a href="/dashboard"
+   class="nav-link"
+   data-testid="nav-dashboard">
+    Dashboard
+</a>
+
+<a href="/accounts"
+   class="nav-link"
+   data-testid="nav-accounts">
+    Accounts
+</a>
+
+<a href="/transactions"
+   class="nav-link"
+   data-testid="nav-transactions">
+    Transactions
+</a>
+
+<a href="/history"
+   class="nav-link"
+   data-testid="nav-history">
+    History
+</a>
+
+<button id="logout-button"
+        class="btn-outline-gold"
+        data-testid="logout-button"
+        disabled>
+    Logout
+</button>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container dashboard-container">
+
+    <div id="session-message"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    <div id="protected-content"
+         data-testid="protected-content"
+         hidden>
+
+        <section class="dashboard-welcome">
+
+            <h1 class="text-gold"
+                data-testid="dashboard-heading">
+
+                Welcome,
+                <span id="customer-name"
+                      data-testid="customer-name">
+                </span>
+
+            </h1>
+
+            <p class="text-secondary-custom">
+                Manage your finances in one place.
+            </p>
+
+        </section>
+
+        <div id="dashboard-message"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+        <section class="balance-card dashboard-balance">
+
+            <p>Total available balance</p>
+
+            <h2 id="total-balance"
+                class="balance-amount"
+                data-testid="total-balance">
+                Loading...
+            </h2>
+
+            <p class="text-secondary-custom">
+                Across all your bank accounts
+            </p>
+
+        </section>
+
+        <section class="dashboard-summary">
+
+            <div class="bank-card">
+
+                <p>Active accounts</p>
+
+                <h2 id="account-count"
+                    class="text-gold"
+                    data-testid="account-count">
+                    --
+                </h2>
+
+            </div>
+
+            <div class="bank-card">
+
+                <p>Recent transactions</p>
+
+                <h2 id="transaction-count"
+                    class="text-gold"
+                    data-testid="transaction-count">
+                    --
+                </h2>
+
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <h2 class="text-gold">
+                Quick actions
+            </h2>
+
+            <div class="quick-actions">
+
+                <a href="/accounts"
+                   class="bank-card quick-action"
+                   data-testid="quick-accounts">
+                    Accounts
+                </a>
+
+                <a href="/transactions?action=deposit"
+                   class="bank-card quick-action"
+                   data-testid="quick-deposit">
+                    Deposit
+                </a>
+
+                <a href="/transactions?action=withdraw"
+                   class="bank-card quick-action"
+                   data-testid="quick-withdraw">
+                    Withdraw
+                </a>
+
+                <a href="/transactions?action=transfer"
+                   class="bank-card quick-action"
+                   data-testid="quick-transfer">
+                    Transfer
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <div class="section-header">
+
+                <h2 class="text-gold">
+                    My accounts
+                </h2>
+
+                <a href="/accounts"
+                   class="btn-outline-gold"
+                   data-testid="view-all-accounts">
+                    View all accounts
+                </a>
+
+            </div>
+
+            <div id="dashboard-accounts"
+                 data-testid="dashboard-accounts">
+
+                <p class="text-secondary-custom">
+                    Loading accounts...
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <div class="section-header">
+
+                <h2 class="text-gold">
+                    Recent transactions
+                </h2>
+
+                <a href="/history"
+                   class="btn-outline-gold"
+                   data-testid="view-all-transactions">
+                    View history
+                </a>
+
+            </div>
+
+            <div id="dashboard-transactions"
+                 data-testid="dashboard-transactions">
+
+                <p class="text-secondary-custom">
+                    Loading transactions...
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', path='/js/dashboard.js') }}">
+</script>
+
+
+<script src="{{ url_for('static', path='/js/session.js') }}">
+</script>
+
+{% endblock %}

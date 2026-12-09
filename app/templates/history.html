@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Transaction History | RDR2 Bank{% endblock %}
+
+{% block navigation %}
+{% include "protected_nav.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="container dashboard-container">
+
+    <div id="session-message" role="status" hidden></div>
+
+    <div id="protected-content" hidden>
+
+        <h1 class="text-gold" data-testid="history-heading">
+            Transaction History
+        </h1>
+
+        <p class="text-secondary-custom">
+            Review and filter your banking transactions.
+        </p>
+
+        <div id="history-message"
+             role="status" aria-live="polite" hidden></div>
+
+        <section class="bank-card banking-panel">
+
+            <form id="history-filter-form">
+
+                <div class="form-group">
+                    <label class="form-label" for="history-account">
+                        Bank Account
+                    </label>
+
+                    <select id="history-account"
+                            class="form-select"
+                            data-testid="history-account">
+                        <option value="">All accounts</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="history-type">
+                        Transaction Type
+                    </label>
+
+                    <select id="history-type"
+                            class="form-select"
+                            data-testid="history-type">
+                        <option value="">All transactions</option>
+                        <option value="DEPOSIT">Deposit</option>
+                        <option value="WITHDRAWAL">Withdrawal</option>
+                        <option value="TRANSFER">Transfer</option>
+                    </select>
+                </div>
+
+                <button id="history-filter-submit"
+                        data-testid="history-filter-submit"
+                        class="btn-gold"
+                        type="submit" disabled>
+                    Apply Filters
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <div class="section-header">
+                <h2 class="text-gold">Transactions</h2>
+                <span id="history-count"
+                      data-testid="history-count">Loading...</span>
+            </div>
+
+            <div class="history-table-wrapper">
+
+                <table class="bank-table">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="history-body"
+                           data-testid="history-body"></tbody>
+                </table>
+
+            </div>
+
+            <div class="banking-account-actions">
+
+                <button id="history-previous"
+                        data-testid="history-previous"
+                        class="btn-outline-gold" disabled>
+                    Previous
+                </button>
+
+                <span id="history-page"
+                      data-testid="history-page">Page 1</span>
+
+                <button id="history-next"
+                        data-testid="history-next"
+                        class="btn-outline-gold" disabled>
+                    Next
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='/js/history.js') }}"></script>
+<script src="{{ url_for('static', path='/js/session.js') }}"></script>
+{% endblock %}

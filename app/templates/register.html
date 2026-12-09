@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}
+Register | RDR2 Bank
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <section class="auth-container bank-card">
+
+        <h1 class="text-gold auth-heading"
+            data-testid="register-heading">
+            Create your account
+        </h1>
+
+        <p class="text-secondary-custom auth-heading">
+            Start your digital banking journey
+        </p>
+
+        <div id="register-message"
+             data-testid="register-message"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+        <form id="register-form"
+              data-testid="register-form">
+
+            <div class="form-group">
+
+                <label for="full-name"
+                       class="form-label">
+                    Full name
+                </label>
+
+                <input type="text"
+                       id="full-name"
+                       name="full_name"
+                       class="form-control"
+                       placeholder="Enter your full name"
+                       autocomplete="name"
+                       minlength="2"
+                       maxlength="100"
+                       data-testid="register-full-name"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="email"
+                       class="form-label">
+                    Email address
+                </label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       class="form-control"
+                       placeholder="Enter your email address"
+                       autocomplete="email"
+                       maxlength="150"
+                       data-testid="register-email"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password"
+                       class="form-label">
+                    Password
+                </label>
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       class="form-control"
+                       placeholder="Minimum 8 characters"
+                       autocomplete="new-password"
+                       minlength="8"
+                       maxlength="128"
+                       data-testid="register-password"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="confirm-password"
+                       class="form-label">
+                    Confirm password
+                </label>
+
+                <input type="password"
+                       id="confirm-password"
+                       name="confirm_password"
+                       class="form-control"
+                       placeholder="Re-enter your password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       maxlength="128"
+                       data-testid="register-confirm-password"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    <input type="checkbox"
+                           id="show-password"
+                           data-testid="show-password">
+
+                    Show passwords
+                </label>
+
+            </div>
+
+            <button type="submit"
+                    class="btn-gold full-width"
+                    data-testid="register-submit"
+                    disabled>
+                Create account
+            </button>
+
+        </form>
+
+        <p class="auth-heading">
+
+            Already registered?
+
+            <a href="/login"
+               data-testid="register-login-link">
+                Sign in
+            </a>
+
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', path='/js/auth.js') }}">
+</script>
+
+{% endblock %}

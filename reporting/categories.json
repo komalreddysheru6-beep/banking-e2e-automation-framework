@@ -1,0 +1,46 @@
+[
+    {
+        "name": "Infrastructure Failures",
+        "matchedStatuses": ["failed", "broken"],
+        "traceRegex": "(?is).*(ConnectionError|ConnectionRefusedError|connection refused).*"
+    },
+    {
+        "name": "UI Automation Defects",
+        "matchedStatuses": ["failed", "broken"],
+        "traceRegex": "(?is).*(locator|strict mode violation|element not found).*"
+    },
+    {
+        "name": "Database Integrity Failures",
+        "matchedStatuses": ["failed", "broken"],
+        "traceRegex": "(?is).*(IntegrityError|OperationalError|sqlite3|SQLAlchemyError).*"
+    },
+    {
+        "name": "Financial Transaction Defects",
+        "matchedStatuses": ["failed", "broken"],
+        "messageRegex": "(?is).*(balance|insufficient funds|rollback|transaction).*"
+    },
+    {
+        "name": "Security and Authentication",
+        "matchedStatuses": ["failed", "broken"],
+        "messageRegex": "(?is).*(unauthorized|forbidden|authentication|token).*"
+    },
+    {
+        "name": "Performance and Timeouts",
+        "matchedStatuses": ["failed", "broken"],
+        "traceRegex": "(?is).*(TimeoutError|timed out|timeout).*"
+    },
+    {
+        "name": "API Failures",
+        "matchedStatuses": ["failed", "broken"],
+        "traceRegex": "(?is).*(HTTPError|status_code).*"
+    },
+    {
+        "name": "Assertion Failures",
+        "matchedStatuses": ["failed"],
+        "traceRegex": "(?is).*AssertionError.*"
+    },
+    {
+        "name": "Other Failures",
+        "matchedStatuses": ["failed", "broken"]
+    }
+]

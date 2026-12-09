@@ -1,0 +1,50 @@
+[
+    {
+        "id": "minimum_valid_amount",
+        "amount": 1,
+        "expected_status": 201,
+        "expected_balance": 1
+    },
+    {
+        "id": "normal_amount",
+        "amount": 500000,
+        "expected_status": 201,
+        "expected_balance": 500000
+    },
+    {
+        "id": "maximum_valid_amount",
+        "amount": 10000000,
+        "expected_status": 201,
+        "expected_balance": 10000000
+    },
+    {
+        "id": "zero_amount",
+        "amount": 0,
+        "expected_status": 422,
+        "expected_balance": 0
+    },
+    {
+        "id": "negative_amount",
+        "amount": -1,
+        "expected_status": 422,
+        "expected_balance": 0
+    },
+    {
+        "id": "above_maximum_amount",
+        "amount": 10000001,
+        "expected_status": 422,
+        "expected_balance": 0
+    },
+    {
+        "id": "invalid_string_amount",
+        "amount": "invalid",
+        "expected_status": 422,
+        "expected_balance": 0
+    },
+    {
+        "id": "null_amount",
+        "amount": null,
+        "expected_status": 422,
+        "expected_balance": 0
+    }
+]

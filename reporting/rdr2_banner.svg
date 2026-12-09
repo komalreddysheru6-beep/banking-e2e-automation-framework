@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 180">
+
+  <defs>
+    <linearGradient id="sky">
+      <stop offset="0%" stop-color="#a91010"/>
+      <stop offset="100%" stop-color="#39100d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="180" fill="url(#sky)"/>
+
+  <circle cx="1000" cy="65" r="55" fill="#dcad6a"/>
+
+  <path d="M650 180 L760 80 830 135 900 75
+           980 140 1060 90 1130 130 1200 80
+           V180Z" fill="#421d16"/>
+
+  <path d="M0 165 L200 150 350 165 500 145
+           700 165 900 140 1050 160 1200 140
+           V180Z" fill="#1a100c"/>
+
+  <text x="35" y="35" fill="#e9c18a"
+        font-size="13" letter-spacing="5">
+    EST. 2026 - DIGITAL BANKING
+  </text>
+
+  <text x="30" y="100" fill="#f4dfb5"
+        font-family="Impact, Georgia, serif"
+        font-size="58" font-weight="bold">
+    RDR2 BANK
+  </text>
+
+  <text x="35" y="132" fill="#e9c18a"
+        font-size="15" letter-spacing="5">
+    AUTOMATION COMMAND CENTER
+  </text>
+
+  <rect y="176" width="1200" height="4"
+        fill="#b88c50"/>
+</svg>

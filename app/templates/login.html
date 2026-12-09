@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login | RDR2 Bank
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <section class="auth-container bank-card">
+
+        <h1 class="text-gold auth-heading"
+            data-testid="login-heading">
+            Welcome back
+        </h1>
+
+        <p class="text-secondary-custom auth-heading">
+            Sign in to your digital banking account
+        </p>
+
+        <div id="login-message"
+             data-testid="login-message"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+        <form id="login-form"
+              data-testid="login-form">
+
+            <div class="form-group">
+
+                <label for="login-email"
+                       class="form-label">
+                    Email address
+                </label>
+
+                <input type="email"
+                       id="login-email"
+                       name="email"
+                       class="form-control"
+                       placeholder="Enter your email address"
+                       autocomplete="username"
+                       maxlength="150"
+                       data-testid="login-email"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="login-password"
+                       class="form-label">
+                    Password
+                </label>
+
+                <input type="password"
+                       id="login-password"
+                       name="password"
+                       class="form-control"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       maxlength="128"
+                       data-testid="login-password"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    <input type="checkbox"
+                           id="login-show-password"
+                           data-testid="login-show-password">
+
+                    Show password
+                </label>
+
+            </div>
+
+            <button type="submit"
+                    class="btn-gold full-width"
+                    data-testid="login-submit"
+                    disabled>
+                Sign in
+            </button>
+
+        </form>
+
+        <p class="auth-heading">
+
+            Don't have an account?
+
+            <a href="/register"
+               data-testid="login-register-link">
+                Register
+            </a>
+
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', path='/js/auth.js') }}">
+</script>
+
+{% endblock %}

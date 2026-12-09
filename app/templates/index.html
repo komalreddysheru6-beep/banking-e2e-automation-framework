@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}
+RDR2 Bank | Digital Banking
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="container hero-grid">
+
+        <div>
+
+            <p class="text-gold">
+                MODERN DIGITAL BANKING
+            </p>
+
+            <h1 class="hero-title"
+                data-testid="homepage-heading">
+
+                Your money.<br>
+                <span class="text-gold">
+                    Your freedom.
+                </span>
+
+            </h1>
+
+            <p class="hero-description">
+                Experience simple digital banking.
+                Manage accounts, transfer funds and
+                track your financial activity in one place.
+            </p>
+
+            <div class="action-group">
+
+                <a href="/register"
+                   class="btn-gold"
+                   data-testid="open-account-button">
+                    Open an account
+                </a>
+
+                <a href="/login"
+                   class="btn-outline-gold"
+                   data-testid="sign-in-button">
+                    Sign in
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="balance-card"
+             data-testid="demo-balance-card">
+
+            <h2 class="text-gold">
+                RDR2 BANK
+            </h2>
+
+            <p class="text-secondary-custom">
+                Illustrative balance
+            </p>
+
+            <div class="balance-amount">
+                ₹1,25,000.00
+            </div>
+
+            <p>
+                •••• •••• 2026
+            </p>
+
+            <p class="text-gold">
+                SAVINGS ACCOUNT
+            </p>
+
+            <small class="text-secondary-custom">
+                Demonstration account
+            </small>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container features-section">
+
+    <h2 class="section-title">
+        Everything you need for digital banking
+    </h2>
+
+    <div class="feature-grid">
+
+        <article class="feature-card"
+                 data-testid="feature-accounts">
+
+            <h3 class="text-gold">
+                Account Management
+            </h3>
+
+            <p class="text-secondary-custom">
+                Create savings and current accounts,
+                view balances and manage your finances.
+            </p>
+
+        </article>
+
+        <article class="feature-card"
+                 data-testid="feature-transfers">
+
+            <h3 class="text-gold">
+                Fund Transfers
+            </h3>
+
+            <p class="text-secondary-custom">
+                Transfer virtual funds between accounts
+                and validate transaction outcomes.
+            </p>
+
+        </article>
+
+        <article class="feature-card"
+                 data-testid="feature-history">
+
+            <h3 class="text-gold">
+                Transaction History
+            </h3>
+
+            <p class="text-secondary-custom">
+                Track deposits, withdrawals and transfers
+                through detailed transaction records.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+{% endblock %}

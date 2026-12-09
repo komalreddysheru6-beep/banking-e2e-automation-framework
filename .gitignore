@@ -1,0 +1,71 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated reports and logs
+reports/
+screenshots/
+logs/
+allure-results/
+allure-report/
+test-results/
+
+# macOS and IDE
+.DS_Store
+.vscode/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Isolated automation environment
+.test_runtime/
+*.db
+*.db-shm
+*.db-wal
+test-results/
+allure-results/
+allure-report/
+
+# Local automation artifacts
+.test_runtime/
+allure-results/
+allure-report/
+reports/
+screenshots/
+test-results/
+logs/
+
+# Personal RDR2 wallpapers
+reporting/assets/wallpapers/
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Environment and credentials
+venv/
+.venv/
+.env
+.env.*
+!.env.example
+
+app/static/images/rdr2-logo.png

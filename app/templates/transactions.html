@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions | RDR2 Bank{% endblock %}
+
+{% block navigation %}
+{% include "protected_nav.html" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container dashboard-container">
+
+    <div id="session-message" role="status" hidden></div>
+
+    <div id="protected-content" hidden>
+
+        <h1 class="text-gold"
+            data-testid="transactions-heading">
+            Banking Transactions
+        </h1>
+
+        <p class="text-secondary-custom">
+            Deposit, withdraw and transfer simulated funds.
+        </p>
+
+        <div id="transaction-message"
+             data-testid="transaction-message"
+             role="status" aria-live="polite" hidden></div>
+
+        <section class="bank-card banking-panel">
+
+            <form id="transaction-form">
+
+                <div class="form-group">
+
+                    <label for="transaction-action"
+                           class="form-label">
+                        Transaction type
+                    </label>
+
+                    <select id="transaction-action"
+                            class="form-select"
+                            data-testid="transaction-action">
+
+                        <option value="deposit">Deposit</option>
+                        <option value="withdraw">Withdrawal</option>
+                        <option value="transfer">Fund Transfer</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="source-account"
+                           class="form-label">
+                        Your bank account
+                    </label>
+
+                    <select id="source-account"
+                            class="form-select"
+                            data-testid="source-account"
+                            required>
+                    </select>
+
+                </div>
+
+                <div id="receiver-group"
+                     class="form-group" hidden>
+
+                    <label for="receiver-account"
+                           class="form-label">
+                        Receiver account number
+                    </label>
+
+                    <input id="receiver-account"
+                           class="form-control"
+                           data-testid="receiver-account"
+                           inputmode="numeric"
+                           pattern="[0-9]{10,20}"
+                           maxlength="20"
+                           placeholder="Enter account number">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="transaction-amount"
+                           class="form-label">
+                        Amount (INR)
+                    </label>
+
+                    <input id="transaction-amount"
+                           class="form-control"
+                           data-testid="transaction-amount"
+                           type="number"
+                           min="0.01"
+                           max="100000"
+                           step="0.01"
+                           required>
+
+                </div>
+
+                <button type="submit"
+                        id="transaction-submit"
+                        data-testid="transaction-submit"
+                        class="btn-gold full-width"
+                        disabled>
+                    Submit Transaction
+                </button>
+
+            </form>
+
+        </section>
+
+        <section id="transaction-receipt"
+                 class="bank-card banking-panel"
+                 data-testid="transaction-receipt"
+                 hidden>
+
+            <h2 class="text-gold">Transaction Receipt</h2>
+
+            <p>Reference:
+                <strong id="receipt-reference"
+                        data-testid="receipt-reference"></strong>
+            </p>
+
+            <p>Type:
+                <strong id="receipt-type"></strong>
+            </p>
+
+            <p>Amount:
+                <strong id="receipt-amount"
+                        data-testid="receipt-amount"></strong>
+            </p>
+
+            <p>Status:
+                <strong id="receipt-status"
+                        data-testid="receipt-status"></strong>
+            </p>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='/js/banking.js') }}"></script>
+<script src="{{ url_for('static', path='/js/session.js') }}"></script>
+{% endblock %}
