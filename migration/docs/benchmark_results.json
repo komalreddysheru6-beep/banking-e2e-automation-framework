@@ -1,0 +1,36 @@
+{
+    "selenium": {
+        "runs": 3,
+        "tests_passed": 24,
+        "durations_seconds": [
+            19.13,
+            19.16,
+            19.66
+        ],
+        "average_seconds": 19.32,
+        "median_seconds": 19.16,
+        "minimum_seconds": 19.13,
+        "maximum_seconds": 19.66,
+        "standard_deviation": 0.3
+    },
+    "playwright": {
+        "runs": 3,
+        "tests_passed": 24,
+        "durations_seconds": [
+            12.09,
+            11.88,
+            12.56
+        ],
+        "average_seconds": 12.18,
+        "median_seconds": 12.09,
+        "minimum_seconds": 11.88,
+        "maximum_seconds": 12.56,
+        "standard_deviation": 0.35
+    },
+    "comparison": {
+        "runtime_reduction_percent": 36.96,
+        "speedup_factor": 1.59,
+        "seconds_saved": 7.14,
+        "total_test_executions": 48
+    }
+}
