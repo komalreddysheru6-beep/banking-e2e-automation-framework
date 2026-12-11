@@ -1,0 +1,37 @@
+services:
+
+  banking:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rdr2-bank:local
+    ports:
+      - "127.0.0.1:8001:8000"
+    environment:
+      DATABASE_URL: sqlite:////app/data/banking.db
+    volumes:
+      - banking-data:/app/data
+
+  automation:
+    build:
+      context: .
+      dockerfile: Dockerfile.automation
+    image: rdr2-bank-automation:local
+    profiles:
+      - testing
+    init: true
+    shm_size: "1gb"
+    volumes:
+      - ./reports:/app/reports
+      - automation-runtime:/app/.test_runtime
+    command:
+      - python
+      - run_automation.py
+      - --mode
+      - parallel
+      - --workers
+      - "2"
+
+volumes:
+  banking-data:
+  automation-runtime:
