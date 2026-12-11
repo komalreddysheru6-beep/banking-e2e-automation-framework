@@ -1,0 +1,72 @@
+name: RDR2 Bank Automation CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: banking-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    name: Docker Banking Regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Docker environment
+        run: |
+          docker version
+          docker compose version
+          docker compose --profile testing config --quiet
+
+      - name: Build banking application
+        run: docker compose build banking
+
+      - name: Start banking application
+        run: docker compose up -d banking
+
+      - name: Verify application health
+        run: |
+          curl --fail --show-error \
+            --retry 15 \
+            --retry-connrefused \
+            --retry-delay 2 \
+            http://127.0.0.1:8001/health
+
+      - name: Build automation environment
+        run: docker compose --profile testing build automation
+
+      - name: Execute parallel regression
+        run: |
+          docker compose --profile testing run \
+            --rm --no-deps automation
+
+      - name: Publish automation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: banking-automation-reports
+          path: reports/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Collect container logs
+        if: always()
+        run: |
+          docker compose ps
+          docker compose logs --no-color banking
+
+      - name: Cleanup Docker environment
+        if: always()
+        run: docker compose --profile testing down --remove-orphans
