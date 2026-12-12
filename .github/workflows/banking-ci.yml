@@ -34,15 +34,20 @@ jobs:
         run: docker compose build banking
 
       - name: Start banking application
-        run: docker compose up -d banking
+        run: |
+          docker compose up -d --wait --wait-timeout 120 banking
 
       - name: Verify application health
         run: |
-          curl --fail --show-error \
+          curl --fail --silent --show-error \
             --retry 15 \
-            --retry-connrefused \
+            --retry-all-errors \
             --retry-delay 2 \
+            --connect-timeout 5 \
+            --max-time 10 \
             http://127.0.0.1:8001/health
+          echo ""
+          docker compose ps
 
       - name: Build automation environment
         run: docker compose --profile testing build automation
