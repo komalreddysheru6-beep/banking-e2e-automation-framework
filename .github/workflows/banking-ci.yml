@@ -22,7 +22,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Verify Docker environment
         run: |
@@ -59,7 +59,7 @@ jobs:
 
       - name: Publish automation reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: banking-automation-reports
           path: reports/

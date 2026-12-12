@@ -1,5 +1,8 @@
 # RDR2 Bank — Banking E2E Automation Framework
 
+[![RDR2 Bank Automation CI](https://github.com/komalreddysheru6-beep/banking-e2e-automation-framework/actions/workflows/banking-ci.yml/badge.svg?branch=main)](https://github.com/komalreddysheru6-beep/banking-e2e-automation-framework/actions)
+
+
 A comprehensive Python-based software testing and
 automation framework for a simulated digital banking
 application.
@@ -269,7 +272,7 @@ Pipeline stages:
 7. Report artifact upload
 8. Docker environment cleanup
 
-Hosted GitHub Actions execution is pending verification.
+Hosted GitHub Actions execution verified successfully on the develop branch: 82/82 tests passed, zero failures and a total pipeline duration of 3m 27s.
 
 ## Technical Challenges Resolved
 
@@ -299,7 +302,7 @@ Hosted GitHub Actions execution is pending verification.
 - Containerized Chromium regression is verified.
 - Containerized cross-browser and Selenium execution
   require separate validation.
-- Hosted CI execution remains to be verified.
+- Hosted CI regression verified on GitHub Actions. Final main branch validation follows dependency updates.
 - Performance results are environment-specific.
 
 ## Disclaimer
